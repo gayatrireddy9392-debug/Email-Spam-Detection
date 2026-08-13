@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Spam Detector</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<nav>
+
+    <div class="logo">
+        <i class="fa-solid fa-shield-halved"></i>
+        Email Spam Detector
+    </div>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+    </ul>
+
+</nav>
+
+<!-- Hero -->
+
+<section class="hero">
+
+    <h1>AI Powered Email Spam Detection</h1>
+
+    <p>
+        Protect yourself from phishing and spam emails using Machine Learning.
+    </p>
+
+    <form action="/predict" method="POST">
+
+        <textarea
+        name="message"
+        placeholder="Paste your email here..."
+        required>{{ message if message else "" }}</textarea>
+
+        <button type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Detect Spam
+        </button>
+
+    </form>
+
+    {% if prediction %}
+
+    <div class="result">
+
+        {% if prediction=="🚨 Spam Email" %}
+
+        <div class="spam-box">
+
+            <h2>🚨 SPAM DETECTED</h2>
+
+            <p>
+                This email appears to be spam.
+                Avoid clicking suspicious links or downloading attachments.
+            </p>
+
+        </div>
+
+        {% else %}
+
+        <div class="safe-box">
+
+            <h2>✅ SAFE EMAIL</h2>
+
+            <p>
+                This email appears to be legitimate and safe.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+<!-- Statistics -->
+
+<section class="stats">
+
+<div class="card">
+<h2>🎯 Accuracy</h2>
+<p>96.59%</p>
+</div>
+
+<div class="card">
+<h2>📧 Dataset</h2>
+<p>5572 Emails</p>
+</div>
+
+<div class="card">
+<h2>🤖 Algorithm</h2>
+<p>Naive Bayes</p>
+</div>
+
+<div class="card">
+<h2>⚡ Vectorizer</h2>
+<p>TF-IDF</p>
+</div>
+
+</section>
+
+<!-- About -->
+
+<section class="about">
+
+<h2>About This Project</h2>
+
+<p>
+This Email Spam Detection System uses Machine Learning to classify emails as
+Spam or Safe. The model is trained using the SMS Spam Collection Dataset with
+TF-IDF Vectorization and the Multinomial Naive Bayes algorithm.
+</p>
+
+</section>
+
+<!-- How It Works -->
+
+<section class="works">
+
+<h2>How It Works</h2>
+
+<div class="steps">
+
+<div class="step">
+<i class="fa-solid fa-envelope"></i>
+<h3>Enter Email</h3>
+<p>Paste your email into the text box.</p>
+</div>
+
+<div class="step">
+<i class="fa-solid fa-gears"></i>
+<h3>TF-IDF</h3>
+<p>Text is converted into numerical features.</p>
+</div>
+
+<div class="step">
+<i class="fa-solid fa-brain"></i>
+<h3>Prediction</h3>
+<p>The AI model predicts Spam or Safe.</p>
+</div>
+
+<div class="step">
+<i class="fa-solid fa-circle-check"></i>
+<h3>Result</h3>
+<p>The prediction is displayed instantly.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+
+<p>Developed by <b>Gayatri</b></p>
+
+<p>© 2026 Email Spam Detection Project</p>
+
+</footer>
+
+</body>
+</html>
